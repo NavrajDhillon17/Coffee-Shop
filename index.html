@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew Haven - Coffee Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar bg-dark text-white py-2">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <small><i class="bi bi-telephone me-2"></i>(555) 123-4567</small>
+                    <small class="ms-3"><i class="bi bi-envelope me-2"></i>hello@brewhaven.com</small>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small><i class="bi bi-clock me-2"></i>Mon-Fri: 7AM-8PM | Sat-Sun: 8AM-9PM</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="mainNav">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#home">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=40&h=40&fit=crop&crop=center" alt="Logo" class="d-inline-block align-text-top me-2" style="border-radius: 50%;">
+                Brew Haven
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item">
+                        <button class="btn btn-sm btn-outline-light ms-2" id="cartBtn">
+                            <i class="bi bi-cart3"></i> Cart (<span id="cartCount">0</span>)
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container text-center text-white hero-content">
+            <div class="animate__animated animate__fadeInDown">
+                <h1 class="display-2 fw-bold mb-4">Welcome to Brew Haven</h1>
+                <p class="lead mb-4">Where Every Cup Tells a Story</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-lg me-3" onclick="window.location.href='menu.html'">
+                        <i class="bi bi-cup-hot me-2"></i>Order Now
+                    </button>
+                    <button class="btn btn-outline-light btn-lg" onclick="window.location.href='menu.html'">
+                        <i class="bi bi-star me-2"></i>View Menu
+                    </button>
+                </div>
+            </div>
+            <div class="hero-scroll">
+                <i class="bi bi-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Featured Products -->
+    <section id="featured" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Featured Products</h2>
+                <p class="lead text-muted">Discover our most popular items</p>
+            </div>
+            
+            <div id="featuredCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="2"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="featured-card">
+                                    <img src="images/espresso.png" class="card-img-top" alt="Espresso">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Signature Espresso</h5>
+                                        <p class="card-text">Rich, bold, and intense</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-primary">$3.50</span>
+                                            <button class="btn btn-sm btn-primary add-to-cart" data-name="Signature Espresso" data-price="3.50">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="featured-card">
+                                    <img src="images/cappucino.png" class="card-img-top" alt="Cappuccino">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Classic Cappuccino</h5>
+                                        <p class="card-text">Perfect balance of espresso and foam</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-primary">$4.50</span>
+                                            <button class="btn btn-sm btn-primary add-to-cart" data-name="Classic Cappuccino" data-price="4.50">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="featured-card">
+                                    <img src="images/caramel_latte.png" class="card-img-top" alt="Latte">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Caramel Latte</h5>
+                                        <p class="card-text">Smooth with rich caramel</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-primary">$5.25</span>
+                                            <button class="btn btn-sm btn-primary add-to-cart" data-name="Caramel Latte" data-price="5.25">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="featured-card">
+                                    <img src="images/bread.png" class="card-img-top" alt="Croissant">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Fresh Croissant</h5>
+                                        <p class="card-text">Flaky and buttery perfection</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-primary">$3.00</span>
+                                            <button class="btn btn-sm btn-primary add-to-cart" data-name="Fresh Croissant" data-price="3.00">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="featured-card">
+                                    <img src="images/blueberry.png" class="card-img-top" alt="Muffin">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Blueberry Muffin</h5>
+                                        <p class="card-text">Moist and bursting with flavor</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-primary">$3.50</span>
+                                            <button class="btn btn-sm btn-primary add-to-cart" data-name="Blueberry Muffin" data-price="3.50">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="featured-card">
+                                    <img src="images/earl_grey.png" class="card-img-top" alt="Tea">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Earl Grey Tea</h5>
+                                        <p class="card-text">Classic black tea with bergamot</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-primary">$3.25</span>
+                                            <button class="btn btn-sm btn-primary add-to-cart" data-name="Earl Grey Tea" data-price="3.25">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="featured-card">
+                                    <img src="images/mocha.png" class="card-img-top" alt="Mocha">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Chocolate Mocha</h5>
+                                        <p class="card-text">Rich chocolate and espresso</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-primary">$5.50</span>
+                                            <button class="btn btn-sm btn-primary add-to-cart" data-name="Chocolate Mocha" data-price="5.50">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="featured-card">
+                                    <img src="images/caramel.png" class="card-img-top" alt="Macchiato">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Caramel Macchiato</h5>
+                                        <p class="card-text">Espresso marked with caramel</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-primary">$5.75</span>
+                                            <button class="btn btn-sm btn-primary add-to-cart" data-name="Caramel Macchiato" data-price="5.75">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="featured-card">
+                                    <img src="images/bagel.png" class="card-img-top" alt="Bagel">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Everything Bagel</h5>
+                                        <p class="card-text">Toasted with cream cheese</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-primary">$4.00</span>
+                                            <button class="btn btn-sm btn-primary add-to-cart" data-name="Everything Bagel" data-price="4.00">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section Enhanced -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <h2 class="display-5 fw-bold mb-4">About Brew Haven</h2>
+                        <p class="lead mb-4">Founded in 2020, Brew Haven is more than just a coffee shop – it's a community hub where coffee lovers unite to share stories, work, and enjoy exceptional coffee.</p>
+                        <p class="mb-4">We source our beans directly from sustainable farms around the world, ensuring every cup supports both the environment and the farmers who grow our coffee.</p>
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <div class="stat-item">
+                                    <h3 class="text-primary counter" data-target="50">0</h3>
+                                    <p class="mb-0">Coffee Varieties</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-item">
+                                    <h3 class="text-primary counter" data-target="15000">0</h3>
+                                    <p class="mb-0">Happy Customers</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <div class="stat-item">
+                                    <h3 class="text-primary">5★</h3>
+                                    <p class="mb-0">Average Rating</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-item">
+                                    <h3 class="text-primary counter" data-target="365">0</h3>
+                                    <p class="mb-0">Days Open</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&h=400&fit=crop&crop=center" alt="Coffee Shop Interior" class="img-fluid rounded shadow">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">What Our Customers Say</h2>
+                <p class="lead text-muted">Real reviews from our amazing customers</p>
+            </div>
+            
+            <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="testimonial-card text-center">
+                                    <div class="stars mb-3">
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    </div>
+                                    <p class="mb-4">"The best coffee I've ever had! The atmosphere is perfect for working, and the staff is incredibly friendly. I come here every morning before work."</p>
+                                    <div class="d-flex align-items-center justify-content-center">
+                                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=60&h=60&fit=crop&crop=face" alt="Customer" class="rounded-circle me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                        <div class="text-start">
+                                            <h6 class="mb-0">John Anderson</h6>
+                                            <small class="text-muted">Regular Customer</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="testimonial-card text-center">
+                                    <div class="stars mb-3">
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    </div>
+                                    <p class="mb-4">"Brew Haven has become my second home. The coffee is exceptional, and the community here is amazing. I love working from their cozy corner!"</p>
+                                    <div class="d-flex align-items-center justify-content-center">
+                                        <img src="images/review2.jpg" alt="Customer" class="rounded-circle me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                        <div class="text-start">
+                                            <h6 class="mb-0">Martinez</h6>
+                                            <small class="text-muted">Freelance Writer</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="testimonial-card text-center">
+                                    <div class="stars mb-3">
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    </div>
+                                    <p class="mb-4">"I love coming here for my morning coffee. The pastries are fresh, and the latte art is Instagram-worthy! The staff remembers my order every time."</p>
+                                    <div class="d-flex align-items-center justify-content-center">
+                                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=60&h=60&fit=crop&crop=face" alt="Customer" class="rounded-circle me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                        <div class="text-start">
+                                            <h6 class="mb-0">David Kim</h6>
+                                            <small class="text-muted">Photographer</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- Interactive Coffee Quiz -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Find Your Perfect Coffee</h2>
+                <p class="lead text-muted">Take our quick quiz to discover your ideal brew</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="quiz-container bg-white p-5 rounded shadow">
+                        <div id="quizQuestion" class="mb-4">
+                            <h4 id="questionText">What time of day do you usually drink coffee?</h4>
+                        </div>
+                        <div id="quizOptions" class="mb-4">
+                            <button class="btn btn-outline-primary quiz-option m-2" data-answer="morning">Morning</button>
+                            <button class="btn btn-outline-primary quiz-option m-2" data-answer="afternoon">Afternoon</button>
+                            <button class="btn btn-outline-primary quiz-option m-2" data-answer="evening">Evening</button>
+                            <button class="btn btn-outline-primary quiz-option m-2" data-answer="anytime">Anytime</button>
+                        </div>
+                        <div id="quizProgress" class="progress mb-3">
+                            <div class="progress-bar" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">Question 1 of 4</div>
+                        </div>
+                        <div id="quizResult" class="hidden">
+                            <h4>Your Perfect Coffee Is:</h4>
+                            <div id="resultContent" class="mt-3"></div>
+                            <div class="text-center mt-4">
+                                <button class="btn btn-secondary" onclick="resetQuiz()">Retake Quiz</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Features -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Why Choose Brew Haven?</h2>
+                <p class="lead text-muted">Experience the difference</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-award display-1 text-primary"></i>
+                        </div>
+                        <h4>Premium Quality</h4>
+                        <p>We source the finest beans from around the world and roast them to perfection for the best flavor.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-people display-1 text-primary"></i>
+                        </div>
+                        <h4>Community Hub</h4>
+                        <p>More than just a coffee shop - we're a place where friends meet and ideas are born.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-leaf display-1 text-primary mb-1"></i>
+                        </div>
+                        <h4>Sustainable</h4>
+                        <p>We're committed to environmental sustainability and supporting local communities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Preview -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Gallery Preview</h2>
+                <p class="lead text-muted">A glimpse into our coffee shop</p>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <img src="images/coffee_art.jpg" style="height:50vh ;width:100%" class="img-fluid rounded gallery-preview-img" alt="Coffee Art">
+                </div>
+                <div class="col-md-3">
+                    <img src="images/coffee_beans.jpg" style="height:50vh" class="img-fluid rounded gallery-preview-img" alt="Coffee Beans">
+                </div>
+                <div class="col-md-3">
+                    <img src="images/caramel_latte.png" style="height:50vh" class="img-fluid rounded gallery-preview-img" alt="Latte Art">
+                </div>
+                <div class="col-md-3">
+                    <img src="images/shop_interior.jpg" style="height:50vh" class="img-fluid rounded gallery-preview-img" alt="Coffee Shop">
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="gallery.html" class="btn btn-primary btn-lg">View Full Gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Preview -->
+    <section id="contact" class="py-5 bg-dark text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h3 class="mb-4">Visit Us Today</h3>
+                    <div class="contact-info">
+                        <p class="mb-3"><i class="bi bi-geo-alt me-3"></i> 123 Coffee Street, Brew City, BC 12345</p>
+                        <p class="mb-3"><i class="bi bi-telephone me-3"></i> (555) 123-4567</p>
+                        <p class="mb-3"><i class="bi bi-envelope me-3"></i> hello@brewhaven.com</p>
+                        <p class="mb-3"><i class="bi bi-clock me-3"></i> Mon-Fri: 6:00 AM - 8:00 PM</p>
+                        <p class="mb-3"><i class="bi bi-clock me-3"></i> Sat-Sun: 7:00 AM - 9:00 PM</p>
+                    </div>
+                    <div class="social-links mt-4">
+                        <h5>Follow Us</h5>
+                        <div class="mt-3">
+                            <a href="#" class="btn btn-outline-light btn-sm me-2"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="btn btn-outline-light btn-sm me-2"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="btn btn-outline-light btn-sm me-2"><i class="bi bi-twitter"></i></a>
+                            <a href="#" class="btn btn-outline-light btn-sm"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h3 class="mb-4">Quick Message</h3>
+                    <form id="quickContactForm">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="3" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">About Brew Haven</h5>
+                    <p>Your local coffee shop serving premium coffee and delicious pastries since 2020. We're committed to quality, sustainability, and community.</p>
+                    <div class="mt-3">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=30&h=30&fit=crop&crop=center" alt="Logo" class="me-2" style="border-radius: 50%;">
+                        <span>Brew Haven - Coffee Excellence</span>
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-white text-decoration-none">About</a></li>
+                        <li class="mb-2"><a href="menu.html" class="text-white text-decoration-none">Menu</a></li>
+                        <li class="mb-2"><a href="gallery.html" class="text-white text-decoration-none">Gallery</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-3">Popular Items</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">Signature Espresso</li>
+                        <li class="mb-2">Classic Cappuccino</li>
+                        <li class="mb-2">Caramel Latte</li>
+                        <li class="mb-2">Fresh Croissant</li>
+                        <li class="mb-2">Blueberry Muffin</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-3">Newsletter</h5>
+                    <p>Subscribe to get special offers and updates</p>
+                    <form class="mt-3">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                    <div class="mt-3">
+                        <h6>Follow Us</h6>
+                        <div class="mt-2">
+                            <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+                            <a href="#" class="text-white"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2024 Brew Haven. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Shopping Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cartItems"></div>
+                    <div class="mt-3">
+                        <h5>Total: $<span id="cartTotal">0.00</span></h5>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="checkoutBtn">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Success!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="successMessage">Your message has been sent successfully!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <script src="script.js"></script>
+</body>
+</html>
